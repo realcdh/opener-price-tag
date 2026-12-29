@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opener Price Tag</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <span class="brand">Opener Price Tag</span>
+  <div class="anchors">
+    <a href="#opener">Your opener</a>
+    <a href="#happened">What happened</a>
+    <a href="#after">After a miss</a>
+    <a href="#checked">How I checked</a>
+    <a href="#data">Data</a>
+  </div>
+</nav>
+<main>
+
+<section id="opener">
+  <h1>Opener Price Tag</h1>
+  <p class="lead">In powerlifting you get three tries at each lift. Miss all three on one lift and your whole meet total is gone.</p>
+  <p class="sub">Type in the opener you have in mind. You'll see how many lifters out of 1,000 the model expects to miss all three.</p>
+  <div class="decide">
+    <form id="inputs" autocomplete="off">
+      <p id="example" class="note">Example numbers. Change them to yours.</p>
+      <fieldset><legend>Lifter</legend>
+        <label><input type="radio" name="sex" value="M" checked> Men</label>
+        <label><input type="radio" name="sex" value="F"> Women</label>
+      </fieldset>
+      <fieldset aria-describedby="help-eq"><legend>Equipment</legend>
+        <p class="help" id="help-eq">Raw means no supportive suit or bench shirt. Single-ply means a tight suit or shirt made of one layer of fabric.</p>
+        <label><input type="radio" name="equipment" value="Raw" checked> Raw</label>
+        <label><input type="radio" name="equipment" value="Single-ply"> Single-ply</label>
+      </fieldset>
+      <fieldset><legend>Lift</legend>
+        <label><input type="radio" name="lift" value="Squat" checked> Squat</label>
+        <label><input type="radio" name="lift" value="Bench"> Bench press</label>
+        <label><input type="radio" name="lift" value="Deadlift"> Deadlift</label>
+      </fieldset>
+      <div class="field">
+        <label for="best" id="best-label">Best squat at a meet, last 2 years (kg)</label>
+        <p class="help" id="help-best">Meet results only, same equipment. Gym lifts don't count here.</p>
+        <input type="number" id="best" min="20" max="600" step="0.5" value="200" inputmode="decimal" aria-describedby="help-best">
+      </div>
+      <div class="field">
+        <label for="plan">Planned opener (kg)</label>
+        <p class="help" id="help-plan">Your first attempt.</p>
+        <div class="stepper">
+          <button type="button" id="minus">−2.5</button>
+          <input type="number" id="plan" step="2.5" value="195" inputmode="decimal" aria-describedby="help-plan">
+          <button type="button" id="plus">+2.5</button>
+        </div>
+        <input type="range" id="slider" step="2.5" aria-label="Planned opener (kg)">
+      </div>
+    </form>
+
+    <div>
+      <div id="answer" aria-live="polite">
+        <p id="message" hidden></p>
+        <div id="result">
+          <p class="big"><span id="head"></span> <span class="unit">in 1,000 <span class="what">expected to miss all three</span></span></p>
+          <p id="sentence"></p>
+          <p id="later" hidden></p>
+          <p id="range" class="note"></p>
+          <p id="shirt" hidden>Bench-shirt counts ran low in 2025–26. At 85–100% of best, more lifters missed all three than the model expected.</p>
+          <figure>
+            <div id="dots"></div>
+            <figcaption>Each dot is one lifter. Filled dots are the ones expected to miss all three.</figcaption>
+          </figure>
+          <div id="verdict"></div>
+        </div>
+      </div>
+      <figure>
+        <h2 class="small">How the count climbs with weight</h2>
+        <div id="curve"></div>
+        <figcaption>Curve and band: model fitted on 2012–2024 meets, with its 95% range. Circles: what happened in 2025–26 meets, which the model had not seen.</figcaption>
+      </figure>
+      <div id="more">
+          <div id="cap-block">
+            <h2 class="small">Start from the risk instead</h2>
+            <p class="capline-row"><label for="cap">Most lost totals you'd accept, out of 1,000</label> <input type="number" id="cap" min="0.1" max="1000" step="0.1" value="8" aria-describedby="cap-help"></p>
+            <p id="capline"></p>
+            <p class="help" id="cap-help"></p>
+          </div>
+          <h2 class="small">What each step costs</h2>
+          <p>Each row is one opener. The last column compares final lifts with your plan.</p>
+          <table id="ladder">
+            <thead><tr><th scope="col">Opener</th><th scope="col">% of best</th><th scope="col">Missed all three, per 1,000</th><th scope="col">Final lift, against your plan</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="note">Final lift is the best good attempt. The range counts half to all of the difference I measured between one lifter's lifts on the same day in 2012–2024 meets. Lifts missed three times are left out, and part of the difference may come from picking heavier openers on good days.</p>
+          <p class="note">The dots round the count to whole lifters.</p>
+          <p class="rule"><span id="rule-now">Under <a href="https://www.irishpowerliftingfederation.com/wp-content/uploads/2026/03/2026-IPF-Technical-Rulebook-effective-01-March-2026-v3.pdf">IPF rules</a> you can change your opener once. In the opening group, that's up to three minutes before the lift starts.</span> In later groups, it's up to three attempts before the group ahead finishes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="happened">
+  <h2>Heavier openers, more lost totals</h2>
+  <p>The model learned from raw and single-ply meets held from 2012 to 2024. I then compared it with meets from January 2025 to December 2026. In those later raw meets, lifts opened at 90–95% of the lifter's best ended with three misses 4.2 times per 1,000. At 100–105% it was 13.0 times.</p>
+  <figure>
+    <h3 class="chart-title">Three misses per 1,000 raw lifts, by opener, 2025–26</h3>
+    <div id="bars"></div>
+  </figure>
+  <p>Going lighter than 90% left little to save: 3.0 per 1,000 at 85–90%, against 4.2 at 90–95%.</p>
+  <figure>
+    <h3 class="chart-title">The same direction in all six raw groups</h3>
+    <div id="pairs"></div>
+    <p class="legend">Open circle: opened at 90–95%. Filled circle: opened at 100–105%.</p>
+    <figcaption>Lines show 95% ranges. The rate at 100–105% was 2.4 to 3.6 times the rate at 90–95%.</figcaption>
+  </figure>
+  <h3>Where the line falls for raw lifters</h3>
+  <p>A lift opened 5 percentage points of best heavier in 2012–2024 (10 kg for a 200 kg squat) also finished about 4.2% of the lifter's best higher. Part of that may be lifters picking heavier openers on good days. So the line depends on what you need, and on how much of the 4.2% the opener itself adds.</p>
+  <table id="lines"><caption>Heaviest opener before the expected total drops, % of best</caption><thead><tr><th scope="col">Raw group</th><th scope="col">You only need a total</th><th scope="col">You need the kilograms, opener adds half</th><th scope="col">You need the kilograms, opener adds all</th></tr></thead><tbody></tbody></table>
+  <p class="note">I worked out the total-only and half lines after seeing the results.</p>
+  <p>If you only need a total, all six get a line, at 91–95%. If you need the kilograms and the opener adds half of the 4.2%, a line shows up at 98–99% for three of the six raw groups. If it adds all of it, none do up to 110% of best, where my data ends.</p>
+  <p>Single-ply squat and bench press do get a line, at 93–94% of best. In 2025–26, lifts opened above it missed all three about two to four times as often as lifts at or below it. For bench shirts the page's counts run low: at 95–100% of best the model expects 29 (women) and 37 (men) per 1,000, and 64 and 58 happened.</p>
+</section>
+
+<section id="after">
+  <h2>After a missed opener</h2>
+  <p>Once you miss, you can take the same weight again or go up. In 2012–2024 raw meets, 25,707 lifts stayed at the same weight and 16,970 went up. No one in the data went down.</p>
+  <figure>
+    <h3 class="chart-title">Missed both remaining attempts, unadjusted</h3>
+    <div id="rescue"></div>
+  </figure>
+  <p>Lifters who went up missed both remaining attempts less often. The chart shows plain rates. With history and opener size taken into account, the gap was 1.5 to 1.9 percentage points. The record doesn't say why an opener was missed. Lifters who went up may have missed on depth or a command rather than strength, so read this as what happened to them, not as proof that going up helps.</p>
+</section>
+
+<section id="checked">
+  <h2>How I checked</h2>
+  <p>These three checks matter most. The others are folded under them.</p>
+
+  <h3>The exact percentage ranks risk better than a 91% cut-off</h3>
+  <p>I gave each method the same 232,345 raw lifts from 2025–26 and asked how well it ranks the lifts that ended in three misses. A coin flip scores 0.50 and a perfect ranking scores 1.00.</p>
+  <table id="methods"><thead><tr><th scope="col">Method</th><th scope="col">Score</th></tr></thead><tbody></tbody></table>
+  <p>The exact percentage beat the 91% cut-off on prediction error too (log loss per 1,000 lifts: <span data-fill="llM"></span> against <span data-fill="llB2"></span>; difference <span data-fill="delta"></span>, 95% range <span data-fill="dlo"></span> to <span data-fill="dhi"></span>). A score of 0.69 is useful for groups. It doesn't pick out which lifter will miss.</p>
+
+  <h3>Predicted counts came close to real counts</h3>
+  <figure class="square"><div id="calibration"></div></figure>
+  <p>I sorted the 2025–26 lifts into ten equal groups by predicted risk. Dots near the diagonal mean the prediction matched. The lowest-risk group missed more often than predicted: <span data-fill="obs"></span> per 1,000 against a predicted <span data-fill="pred"></span>.</p>
+
+  <h3>For one lifter on one day, the heavier opener was still the likelier miss</h3>
+  <p>So I compared lifts within one lifter on one day. <span id="hor-line">In 1,405 raw entries from 2025–26, the lifter missed all three on one lift but not on another. The lift opened 5 percentage points of best heavier had <span data-fill="hor"></span> times the odds of being the one that was missed (95% range <span data-fill="hlo"></span> to <span data-fill="hhi"></span>).</span> In 2012–2024 the figure was <span data-fill="tor"></span> (<span data-fill="tlo"></span> to <span data-fill="thi"></span>).</p>
+  <table id="sameday">
+    <caption>Extra lost totals per 1,000 when the opener goes from 95% to 100%, same-day comparison</caption>
+    <thead><tr><th scope="col">Group</th><th scope="col">Extra per 1,000</th><th scope="col">95% range</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p>These differ a little from the numbers at the top because this comparison uses only lifters who missed one lift and made another on the same day.</p>
+  <p>This doesn't rule out training that favored one lift.</p>
+  <details id="more-checks">
+    <summary>More checks: a much weaker link between meets (<span data-fill="cor"></span> times the odds), other ways to cut the data, and what I had seen before testing</summary>
+  <h3>One lifter from meet to meet</h3>
+  <p>I had planned a second comparison: the same lifter's change since the last meet. That link was much weaker. Opening 5 percentage points heavier than last time went with <span data-fill="cor"></span> times the odds in 2025–26 (95% range <span data-fill="clo"></span> to <span data-fill="chi"></span>).</p>
+
+  <h3>Do my choices change the answer?</h3>
+  <figure>
+    <h4 class="chart-title">Odds of three misses for an opener 5 percentage points heavier, 2012–2024</h4>
+    <div id="sensitivity"></div>
+  </figure>
+  <p>Of three checks built to fail, shuffled openers came out at zero. Another lift's opener and the last meet's opener showed links 17% and 13% the size of the main one, under my limit of a third.</p>
+
+  <h3>What I had seen, and when</h3>
+  <p>I wrote the design and pass marks before testing. By then I had already seen the three-miss rate for all years pooled, 2025–26 included, and success rates by attempt number. I had not seen how misses change with the opener.</p>
+  <p>While building the code, I rehearsed it on one in eight lifters from 2012–2024, saw model and same-day numbers for that subsample, and changed the code in three places. The rehearsal used no 2025–26 results. The later meets were scored once, with the model locked. Many lifters appear in both periods, so this tests later meets, not new people.</p>
+  <p>I added four checks after seeing the results. One asks where the line falls if only half, or none, of the gain from a heavier opener is real. Another compares my two risk curves with the 2025–26 rates, to choose the one shown here. The 2025–26 line under the big number comes from that check. The other two compare the bench-shirt counts and the kilogram column with 2025–26 results. The counts ran low, and the kilograms came out close. The model and the pass marks stayed as they were.</p>
+  </details>
+</section>
+
+<section id="data">
+  <h2>Data and license</h2>
+  <p id="attribution"></p>
+  <p>IPF edition, export of 26 December 2026. The data is in the public domain. This page holds group totals only, with no names.</p>
+  <p>Raw meets used: <span data-fill="trainEntries"></span> entries by <span data-fill="trainLifters"></span> lifters for fitting (2012–2024) and <span data-fill="holdEntries"></span> entries for checking (January 2025 to 20 December 2026). Lifters without a meet result in the previous two years are not included.</p>
+  <p><a href="https://github.com/realcdh/opener-price-tag">Code: MIT license.</a></p>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
